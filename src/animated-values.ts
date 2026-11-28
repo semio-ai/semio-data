@@ -110,7 +110,9 @@ export interface AnimatableBoolean {
  * @param name - the name of the value, defined by the user.
  * @param type - the type of the value (always "number" for this type).
  * @param default - the default value of the number.
- * @param constraints - a collection of constraints that the value must adhere to.
+ * @param constraints - a collection of constraints that the value must adhere to: its
+ *   `min` and `max`, and the largest magnitude of its rate of change per second
+ *   (`velocity`), per second squared (`acceleration`) and per second cubed (`jerk`).
  * @param angle - a boolean indicating whether the value represents an angle.
  * @param pub - a collection of properties that determine whether the value is public and what its output should be.
  */
@@ -123,6 +125,8 @@ export interface AnimatableNumber {
     min?: number;
     max?: number;
     velocity?: number;
+    acceleration?: number;
+    jerk?: number;
   };
   pub?: AnimatablePubInfo;
   group?: AnimatableGroupInfo;
@@ -169,6 +173,8 @@ export interface AnimatableVector3 {
     min?: [number | null, number | null, number | null];
     max?: [number | null, number | null, number | null];
     velocity?: number;
+    acceleration?: number;
+    jerk?: number;
   };
   pub?: AnimatablePubInfo;
 }
@@ -192,6 +198,8 @@ export interface AnimatableVector2 {
     min?: [number | null, number | null];
     max?: [number | null, number | null];
     velocity?: number;
+    acceleration?: number;
+    jerk?: number;
   };
   pub?: AnimatablePubInfo;
 }
@@ -215,6 +223,8 @@ export interface AnimatableEuler {
     min?: [number | null, number | null, number | null];
     max?: [number | null, number | null, number | null];
     velocity?: number;
+    acceleration?: number;
+    jerk?: number;
   };
   pub?: AnimatablePubInfo;
 }
@@ -238,6 +248,8 @@ export interface AnimatableColor {
     min?: [number | null, number | null, number | null];
     max?: [number | null, number | null, number | null];
     velocity?: number;
+    acceleration?: number;
+    jerk?: number;
   };
   pub?: AnimatablePubInfo;
 }
